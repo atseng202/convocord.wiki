@@ -77,6 +77,20 @@
 * index on `author_id`
 * index on `[:messageable_type, :messageable_id]`
 
+## `privateservers`
+|  column name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | data type | details &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;             |
+| ------------------------------------------------------------- |:---------:| ---------------------------------------------------------------------------------------- |
+| `id`              | integer     | not null, primary key       |
+| `member1_id`      | integer     | not null, indexed           |
+| `member2_id`      | integer     | not null, indexed           |
+| `created_at`      | datetime    | not null                    |
+| `updated_at`      | datetime    | not null                    |
+* `member1_id` references `users`
+* `member2_id` references `users`
+* index on `[:member1_id, :member2_id], unique: true`
+
+
+
 ## `friends`
 |  column name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | data type | details &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;             |
 | ------------------------------------------------------------- |:---------:| ---------------------------------------------------------------------------------------- |
