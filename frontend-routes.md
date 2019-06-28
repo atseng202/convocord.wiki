@@ -7,20 +7,19 @@ Our components are organized as follows:
 
 The following routes, defined in `App`, will render all the main components (Priorities are `servers`, `channels`, live chat, and `privateservers` for direct messages)
 
-* `/welcome` - (Redirects here if no user logged in)
+* `/` 
 	* `Splash` 
-* `/login`
+* `/login` - (only if no user is logged in)
 	* ` SessionForm`
 * ` /signup`
 	* ` SessionForm`
-* `/`  - (Redirect here if user is logged in)
+* `/servers`  - (only if user is logged in)
 	* `ServerIndex`
 		* `ServerIndexItem`
-	* `Dashboard` - (exact path)
+* `/servers/@me` - (implement friends component later as a bonus as friends are bonus, DM can occur with any user)
 	* `DMUserIndex` - (fetchPrivateservers(state.session.userId) )
-		* `DMUserIndexItem` (user icon + username, links to /privateservers/:privateserverId
-	* `DirectionsComponent` - (occupies space of main content) 
-* `/server/@me` - (implement later as a bonus as friends are bonus, DM can occur with any user)
+		* `DMUserIndexItem` (user icon + username, links to servers/@me/:privateserverId
+	* `DirectionsComponent` - (deprecating likely since `/servers` route is not a navigation option and only for rendering the index of servers) 
 	* `FriendsComponent` - (header with links to Add Friend or see All Friends)
 		* `FriendsIndex` -  (if selecting All Friends)
 		* `FriendForm` -  (if selecting Add Friend)
@@ -32,9 +31,8 @@ The following routes, defined in `App`, will render all the main components (Pri
 	* `ServerMembersIndex `
 * `/servers/new`
 	* `ServerForm`
-* `/privateservers/:privateserverId`  - (for private messages)
+* `/servers/@me/:privateserverId`  - (for private messages)
 	* `MessageIndex` -  (messages of the private conversation with participating user)
 		* `MessageIndexItem`
-
 
 
