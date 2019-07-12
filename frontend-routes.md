@@ -17,9 +17,10 @@ The following routes, defined in `App`, will render all the main components (Pri
 	* `ServerIndex`
 		* `ServerIndexItem`
 * `/servers/@me` - (implement friends component later as a bonus as friends are bonus, DM can occur with any user)
-	* `DMUserIndex` - (fetchPrivateservers(state.session.userId) )
-		* `DMUserIndexItem` (user icon + username, links to servers/@me/:privateserverId
-	* `DirectionsComponent` - (deprecating likely since `/servers` route is not a navigation option and only for rendering the index of servers) 
+        * HomeIndex - (contains links to other general home routes and user DMs that are active)
+	        * `DMUserIndex` - (fetchPrivateservers(state.session.userId) )
+		        * `DMUserIndexItem` (user icon + username, links to servers/@me/:privateserverId
+	        * `DirectionsComponent` - (deprecating likely since `/servers` route is not a navigation option and only for rendering the index of servers) 
 	* `FriendsComponent` - (header with links to Add Friend or see All Friends)
 		* `FriendsIndex` -  (if selecting All Friends)
 		* `FriendForm` -  (if selecting Add Friend)
@@ -34,5 +35,4 @@ The following routes, defined in `App`, will render all the main components (Pri
 * `/servers/@me/:privateserverId`  - (for private messages)
 	* `MessageIndex` -  (messages of the private conversation with participating user)
 		* `MessageIndexItem`
-
 
